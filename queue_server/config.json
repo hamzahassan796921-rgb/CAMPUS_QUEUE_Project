@@ -1,0 +1,11 @@
+{
+  "host": "127.0.0.1",
+  "port": 5050,
+  "allowed_clients": ["127.0.0.1"],
+  "history_file": "../data/token_history.csv",
+  "counter_id": "Counter 1",
+  "default_service_min": 4,
+  "min_samples_for_average": 3,
+  "max_line_bytes": 4096,
+  "client_idle_timeout_sec": 60
+}
