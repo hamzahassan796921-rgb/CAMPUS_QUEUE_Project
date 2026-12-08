@@ -1,0 +1,16 @@
+# .NET build output
+bin/
+obj/
+
+# Runtime data (accounts, token history, reports)
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors / OS
+.vs/
+.vscode/
+*.user
+Thumbs.db
