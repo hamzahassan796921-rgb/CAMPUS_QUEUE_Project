@@ -1,0 +1,167 @@
+/* ==========================================================
+   base.css  -  design tokens, reset, typography, utilities
+
+   Look and feel: a calm university service portal in the UET
+   Lahore colours. Deep navy from the crest for the frame and
+   primary actions, the crest's gold as a sparing accent, white
+   cards on a cool grey page, and one soft colour per department.
+   Spacing follows a 4px scale; text sizes scale with the screen.
+   ========================================================== */
+
+:root {
+  /* brand, taken from the university crest */
+  --brand: #12086b;          /* crest navy: header, primary buttons, links */
+  --brand-700: #1d1590;      /* hover */
+  --brand-900: #0b0547;      /* deepest frame (header, footer, display) */
+  --brand-tint: #ecebf8;
+  --gold: #f2dc5d;           /* crest gold: accents on navy only */
+  --gold-strong: #e3c22a;
+  --gold-tint: #fdf6d3;
+
+  /* surfaces */
+  --page: #f4f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8f9fc;
+  --rule: #e2e4ee;
+  --rule-strong: #c9ccdb;
+
+  /* text */
+  --ink: #171a2e;
+  --ink-soft: #5b6078;
+  --ink-faint: #8a8fa6;
+
+  /* LED display (gold dots on crest navy) */
+  --display: #0a0638;
+  --dot-off: #1f1a5c;
+
+  /* department colours: strong tone + light paper */
+  --fee: #f5d77a;     --fee-strong: #c79a06;
+  --adm: #b9e3d9;     --adm-strong: #1f8f7a;
+  --exam: #f6c7bb;    --exam-strong: #d0563c;
+
+  /* feedback */
+  --danger: #b42318;
+  --danger-tint: #fdecea;
+  --ok: #157347;
+  --ok-tint: #e3f4ea;
+  --warn-tint: #fff7e0;
+
+  /* type */
+  --font-body: 'Inter', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Inter', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-num: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;  /* token numbers */
+
+  /* shape and depth */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(16, 18, 40, 0.06);
+  --shadow: 0 1px 2px rgba(16, 18, 40, 0.05), 0 4px 16px rgba(16, 18, 40, 0.06);
+  --shadow-lg: 0 12px 40px rgba(11, 5, 71, 0.18);
+
+  /* layout */
+  --page-max: 1320px;
+  --gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --header-h: 68px;
+}
+
+/* department tone: sets the paper colour used by tickets, boards and cards */
+.tone-fee { --paper: var(--fee); --tone: var(--fee-strong); }
+.tone-adm { --paper: var(--adm); --tone: var(--adm-strong); }
+.tone-exam { --paper: var(--exam); --tone: var(--exam-strong); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 100%; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 1rem); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+h1 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.4rem); letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem); }
+h3 { font-size: 1.1rem; }
+h1:focus { outline: none; }
+
+p { margin: 0 0 0.9rem; }
+ul, ol { margin: 0; padding-left: 1.2rem; }
+a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--brand-700); }
+small { font-size: 0.85rem; }
+dl, dd { margin: 0; }
+img, svg { max-width: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+
+/* keyboard focus: navy ring with a gold halo, visible on light and dark surfaces */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(242, 220, 93, 0.75);
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--gold);
+  color: var(--brand-900);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+.skip-link:focus { top: 0.75rem; }
+
+.lead { font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem); color: var(--ink-soft); max-width: 68ch; }
+.fine { font-size: 0.85rem; color: var(--ink-soft); }
+
+/* motion: short and calm, and switched off when the system asks */
+@keyframes view-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes lamp { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.35; } }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes print {
+  from { clip-path: inset(-10px -10px 100% -10px); transform: translateY(-14px); }
+  to { clip-path: inset(-10px -10px -10px -10px); transform: none; }
+}
+@keyframes stamp-in {
+  from { transform: scale(1.25); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+}
