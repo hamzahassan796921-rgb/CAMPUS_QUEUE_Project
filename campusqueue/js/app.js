@@ -102,6 +102,6 @@
   CQ.auth.load().then(() => {
     renderChrome();
     CQ.router.start();
-    if (CQ.callAlert) CQ.callAlert.start();   // call-alert.js is added in Sequence 4
+    CQ.callAlert.start();
   });
 })();
